@@ -30,6 +30,7 @@ from .vstream import (
     Device,
     PipeFormat,
     InputPattern,
+    FieldOrder,
 )
 from .media_stream import MediaStream
 
@@ -105,6 +106,8 @@ __all__ = [
     "ColorInfo",
     "ColorRange",
     "ColorSpace",
+
+    "FieldOrder",
 
     "img_info",
     "load_image",

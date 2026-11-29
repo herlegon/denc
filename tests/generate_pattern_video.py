@@ -86,7 +86,7 @@ def main():
     vstream = out_media.video
     vstream.codec = args.codec
     vstream.color.matrix = ColorSpace.BT709
-    vstream.pix_fmt = PixFmt.YUV422P10
+    vstream.pix_fmt = PixFmt.YUV420P if vstream.codec == VideoCodec.H264 else PixFmt.YUV422P10
     vstream.frame_rate = FrameRate(25, 1)
     vstream.from_pattern = InputPattern.SMPTEHDBARS
 
