@@ -38,7 +38,6 @@ def frame_to_sexagesimal(no: int, frame_rate: FrameRate) -> str:
         FFmpeg '-ss' option uses rounded ms
     """
     s: float = (float(no * frame_rate.denominator)) / float(frame_rate.numerator)
-    print(s)
     frac, s = math.modf(s)
     return f"{timedelta(seconds=int(s))}.{int(1000 * frac):03}"
 

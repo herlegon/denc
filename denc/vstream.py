@@ -189,6 +189,21 @@ class VideoStream:
         return (h, w, c)
 
 
+    @property
+    def height(self) -> int:
+        return self.shape[0]
+
+
+    @property
+    def width(self) -> int:
+        return self.shape[1]
+
+
+    @property
+    def channels(self) -> int:
+        return self.shape[2]
+
+
     def set_pipe_dtype(self, dtype: torch.dtype | np.dtype) -> None:
         """Video pipe from/to FFmpeg
         """

@@ -31,8 +31,16 @@ from .vstream import (
     PipeFormat,
     InputPattern,
     FieldOrder,
+    FShape,
 )
-from .time_conversions import FrameRate
+from .time_conversions import (
+    FrameRate,
+    frame_to_ms,
+    ms_to_frame,
+    frame_to_s,
+    frame_to_sexagesimal,
+    s_to_sexagesimal,
+)
 from .media_stream import MediaStream
 
 from .vcodec import (
@@ -66,6 +74,12 @@ from .nnframe import (
     wait_frame_ready,
 )
 
+from .tools import (
+    ffmpeg_exe,
+    ffprobe_exe,
+)
+
+
 from .arguments import (
     BoundedInteger,
     BoundedFloat,
@@ -83,6 +97,8 @@ from .dlogger import dlogger
 
 
 __all__ = [
+    "dlogger",
+
     "ContainerFormat",
     "MediaStream",
     "VideoCodec",
@@ -108,8 +124,14 @@ __all__ = [
     "ColorRange",
     "ColorSpace",
 
+    "FShape",
     "FieldOrder",
     "FrameRate",
+    "frame_to_ms",
+    "ms_to_frame",
+    "frame_to_s",
+    "frame_to_sexagesimal",
+    "s_to_sexagesimal",
 
     "img_info",
     "load_image",
@@ -144,7 +166,8 @@ __all__ = [
     "Idtype",
     "Device",
 
-    "dlogger",
+    "ffmpeg_exe",
+    "ffprobe_exe",
 
     "BoundedInteger",
     "BoundedFloat",
