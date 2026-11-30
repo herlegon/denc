@@ -32,6 +32,7 @@ from .vstream import (
     InputPattern,
     FieldOrder,
 )
+from .time_conversions import FrameRate
 from .media_stream import MediaStream
 
 from .vcodec import (
@@ -108,6 +109,7 @@ __all__ = [
     "ColorSpace",
 
     "FieldOrder",
+    "FrameRate",
 
     "img_info",
     "load_image",
