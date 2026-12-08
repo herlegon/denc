@@ -17,6 +17,9 @@ from .img.img_io import (
     load_images,
     write_image,
     write_images,
+    load_image_as_tensor,
+    write_tensor,
+    img_info,
 )
 from .torch_tensor import (
     img_to_tensor,
@@ -139,6 +142,9 @@ __all__ = [
     "load_images",
     "write_image",
     "write_images",
+    "load_image_as_tensor",
+    "write_tensor",
+    "img_info",
 
     "open",
     "new",
