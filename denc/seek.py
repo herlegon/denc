@@ -17,8 +17,8 @@ _FRAME_RE = re.compile(r"^(\d+)f$")
 
 
 def _unset(value: int | str | None) -> bool:
-    """Return True for None, '' or a negative int (legacy -1 sentinel)."""
-    return value is None or value == "" or (isinstance(value, int) and value < 0)
+    """Return True for None or ''."""
+    return value is None or (isinstance(value, str) and value.strip() == "")
 
 
 class Seek:

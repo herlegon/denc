@@ -1,12 +1,13 @@
 from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass, field, replace
+from decimal import Decimal
 from pathlib import Path
 from pprint import pprint
 from typing import Optional
 
 from .encoder import write
-from .seek import Seek
+from .seek import Seek, _unset
 from .vstream import OutVideoStream, VideoStream
 
 from .astream import AudioStreams
@@ -42,22 +43,18 @@ class MediaStream:
         self.seek = Seek(vstream=self.video)
 
 
-    def set_seek(self, start: int = -1, count: int = -1, end: int = -1) -> None:
-        def _is_set(arg) -> bool:
-            if (
-                (isinstance(arg, int) and arg >= 0)
-                or (isinstance(arg, str) and arg)
-            ):
-                return True
-            return False
-
-        if _is_set(start):
+    def set_seek(
+        self,
+        start: int | str | None = None,
+        count: int | str | None = None,
+        end: int | str | None = None,
+    ) -> None:
+        if not _unset(start):
             self.seek.start = start
-
-        if _is_set(count):
+        # `count` has priority over `end`
+        if not _unset(count):
             self.seek.count = count
-
-        if _is_set(end):
+        elif not _unset(end):
             self.seek.to = end
 
 
@@ -81,9 +78,18 @@ class MediaStream:
 
         subtitles: SubtitleStreams = deepcopy(self.subtitles)
         subtitles.filepath = self.filepath
+        out_video = OutVideoStream.from_video_stream(self.video)
+        if self.seek is not None and self.seek.count != out_video.frame_count:
+            out_video.frame_count = self.seek.count
+            fr = out_video.frame_rate_r
+            out_video.duration = (
+                Decimal(out_video.frame_count * fr.denominator)
+                / Decimal(fr.numerator)
+            )
+
         new = replace(
             self,
-            video=OutVideoStream.from_video_stream(self.video),
+            video=out_video,
             audio=audio,
             subtitles=subtitles,
             filepath=filepath,
