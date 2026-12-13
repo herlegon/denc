@@ -247,13 +247,16 @@ def generate_encoder_command(media: MediaStream, progress: bool=False) -> list[s
 
     # Add metadata
     metadata_args: list[str] = []
-    # if media.container == ".mkv":
-    #     metadata_args.extend(["-movflags", "use_metadata_tags"])
-    #     metadata: dict[str, str]
-    #     for metadata in (vstream.metadata, in_vi['metadata']):
-    #         if metadata is not None and len(metadata.keys()):
-    #             for k, meta in metadata.items():
-    #                 metadata_args.extend(["-metadata:s:v:0", f"{k}={meta}"])
+    if vstream.metadata:
+        container = filepath.suffix.lower()
+        if container == ".mxf":
+            for k, meta in vstream.metadata.items():
+                metadata_args.extend(["-metadata", f"{k}={meta}"])
+        else:
+            if container in (".mp4", ".mov"):
+                metadata_args.extend(["-movflags", "use_metadata_tags"])
+            for k, meta in vstream.metadata.items():
+                metadata_args.extend(["-metadata:s:v:0", f"{k}={meta}"])
 
     # Progress
     progress_args = ["-nostats", "-progress", "pipe:1"] if progress else []
