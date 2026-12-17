@@ -77,6 +77,13 @@ from .nnframe import (
     wait_frame_ready,
 )
 
+from .np_dtypes import (
+    np_to_float32,
+    np_to_float16,
+    np_to_uint16,
+    np_to_uint8,
+)
+
 from .tools import (
     ffmpeg_exe,
     ffprobe_exe,
@@ -163,6 +170,11 @@ __all__ = [
     "wait_frame_ready",
     "img_to_tensor",
     "tensor_to_img",
+
+    "np_to_float32",
+    "np_to_float16",
+    "np_to_uint16",
+    "np_to_uint8",
 
     "DecoderThread",
     "EncoderThread",
