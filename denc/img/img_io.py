@@ -108,7 +108,7 @@ def write_images(
 
 
 def write_tensor(
-    filepath: str,
+    filepath: Path,
     d_tensor: torch.Tensor,
     norm: bool = False,
     flip_r_b: bool = True,
