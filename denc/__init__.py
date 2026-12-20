@@ -24,6 +24,7 @@ from .img.img_io import (
 from .torch_tensor import (
     img_to_tensor,
     tensor_to_img,
+    torch_dtype_to_np,
 )
 
 from .vstream import (
@@ -175,6 +176,7 @@ __all__ = [
     "np_to_float16",
     "np_to_uint16",
     "np_to_uint8",
+    "torch_dtype_to_np",
 
     "DecoderThread",
     "EncoderThread",

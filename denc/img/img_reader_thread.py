@@ -117,7 +117,7 @@ class ImgReaderThread(BaseThread):
 
                 # Create a frame object
                 frame: NnFrame = NnFrame(
-                    f_no=f_index,
+                    no=f_index,
                     tensor=d_tensor.clone(),
                     last=bool(remaining == 0)
                 )

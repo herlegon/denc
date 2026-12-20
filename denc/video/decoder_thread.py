@@ -129,7 +129,7 @@ class DecoderThread(BaseThread):
 
                 # Create a frame object
                 frame: NnFrame = NnFrame(
-                    f_no=f_no,
+                    no=f_no,
                     tensor=d_tensor.clone(),
                     last=bool(remaining == 1),
                 )

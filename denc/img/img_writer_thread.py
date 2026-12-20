@@ -103,7 +103,7 @@ class ImgWriterThread(BaseThread):
                     cuda_stream=cuda_stream,
                 )
 
-                write_image(self.filepaths[frame.f_no], out_img)
+                write_image(self.filepaths[frame.no], out_img)
 
                 remaining -= 1
                 index += 1
